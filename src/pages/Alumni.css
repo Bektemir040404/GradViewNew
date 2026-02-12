@@ -1,0 +1,74 @@
+.news-page {
+    min-height: 100vh;
+}
+
+.news-hero {
+    background: linear-gradient(to bottom, #f8fbff, #ffffff);
+    border-bottom: 1px solid #f0f4f8;
+}
+
+.header-line {
+    width: 70px;
+    height: 5px;
+    background-color: #006186; /* Синий ОшТУ */
+    border-radius: 2px;
+}
+
+/* Стили карточек */
+.news-card {
+    transition: all 0.3s ease;
+    border-radius: 16px !important;
+}
+
+.news-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.08) !important;
+}
+
+/* Адаптивный список */
+.alumni-text-list .list-item p {
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+/* Элементы сетки */
+.hover-up {
+    transition: all 0.3s ease;
+}
+
+.hover-up:hover {
+    transform: translateY(-10px);
+    border-color: #006186 !important;
+}
+
+
+.text-primary {
+    color: #006186 !important;
+}
+
+.bg-primary {
+    background-color: #006186 !important;
+}
+
+/* Адаптация под мобильные устройства (как на главной) */
+@media (max-width: 991px) {
+    .display-4 {
+        font-size: 2.5rem;
+    }
+    .py-5 {
+        padding-top: 3rem !important;
+        padding-bottom: 3rem !important;
+    }
+}
+
+@media (max-width: 767px) {
+    .display-4 {
+        font-size: 2rem;
+    }
+    .lead {
+        font-size: 1rem;
+    }
+    .fs-5 {
+        font-size: 1.1rem !important;
+    }
+}

@@ -1,0 +1,115 @@
+/* Контейнер для перспективы */
+.credit-card-container {
+    perspective: 1000px;
+}
+
+.bank-card {
+    background: linear-gradient(135deg, #006186 0%, #003d55 100%);
+    width: 100%;
+    max-width: 450px;
+    height: 260px;
+    border-radius: 20px;
+    margin: 0 auto;
+    position: relative;
+    padding: 30px;
+    color: white;
+    font-family: 'Courier New', Courier, monospace; /* Шрифт как на реальной карте */
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2), 
+                inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+/* Стеклянный блик на карте */
+.card-glass-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(110deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 50%, rgba(255,255,255,0.05) 100%);
+    pointer-events: none;
+}
+
+.bank-name {
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.card-type-label {
+    font-size: 0.65rem;
+    opacity: 0.7;
+    text-transform: uppercase;
+}
+
+.card-uni-logo {
+    height: 40px;
+    filter: brightness(0) invert(1); /* Делаем логотип белым */
+}
+
+/* Золотистый чип */
+.card-chip {
+    width: 50px;
+    height: 38px;
+    background: linear-gradient(135deg, #f1c40f 0%, #f39c12 100%);
+    border-radius: 6px;
+    margin-top: 20px;
+    position: relative;
+    padding: 5px;
+    border: 1px solid rgba(0,0,0,0.1);
+}
+
+.chip-line {
+    height: 1px;
+    background: rgba(0,0,0,0.2);
+    margin-bottom: 6px;
+}
+
+/* Номер счета */
+.card-number-box {
+    margin-top: 25px;
+}
+
+.card-label {
+    font-size: 0.6rem;
+    opacity: 0.6;
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+}
+
+.card-number {
+    font-size: 1.5rem;
+    letter-spacing: 3px;
+    text-shadow: 2px 2px 2px rgba(0,0,0,0.3);
+}
+
+.holder-name {
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+.card-currency {
+    font-size: 1.2rem;
+    font-weight: 900;
+    opacity: 0.3;
+}
+
+/* Ховер эффект для "взаимодействия" с картой */
+.bank-card:hover {
+    transform: rotateX(5deg) rotateY(5deg);
+    box-shadow: -10px 25px 50px rgba(0, 0, 0, 0.3);
+}
+
+@media (max-width: 480px) {
+    .bank-card {
+        height: 220px;
+        padding: 20px;
+    }
+    .card-number {
+        font-size: 1.1rem;
+        letter-spacing: 2px;
+    }
+    .bank-name {
+        font-size: 1rem;
+    }
+}

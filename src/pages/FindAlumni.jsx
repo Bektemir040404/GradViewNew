@@ -1,8 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { Container, Row, Col, Card, Form, Button, Alert, Badge } from 'react-bootstrap';
+import { motion, AnimatePresence } from 'framer-motion';
+import { FaSearch, FaUserGraduate, FaUndo, FaIdCard } from 'react-icons/fa';
+import './FindAlumni.css';
 
 const FindAlumni = () => {
   const navigate = useNavigate();
+  const mainColor = '#006186';
+
   const [formData, setFormData] = useState({
     fio: '',
     direction: 'не выбрано',
@@ -18,7 +24,7 @@ const FindAlumni = () => {
   const [error, setError] = useState(null);
   const [searchPerformed, setSearchPerformed] = useState(false);
 
-  // Загрузка направлений при монтировании
+  // Загрузка данных API (логика остается твоя)
   useEffect(() => {
     const fetchDirections = async () => {
       try {
@@ -32,23 +38,16 @@ const FindAlumni = () => {
     fetchDirections();
   }, []);
 
-  // Загрузка специальностей при изменении направления
   useEffect(() => {
     const fetchSpecialties = async () => {
       if (formData.direction && formData.direction !== 'не выбрано') {
         try {
-          const response = await fetch(
-            `http://localhost:5000/api/specialties/${encodeURIComponent(formData.direction)}`
-          );
+          const response = await fetch(`http://localhost:5000/api/specialties/${encodeURIComponent(formData.direction)}`);
           const data = await response.json();
           setSpecialties(data);
           setFormData(prev => ({ ...prev, specialty: 'не выбрано' }));
-        } catch (err) {
-          setError('Не удалось загрузить специальности');
-        }
-      } else {
-        setSpecialties([]);
-      }
+        } catch (err) { setError('Не удалось загрузить специальности'); }
+      } else { setSpecialties([]); }
     };
     fetchSpecialties();
   }, [formData.direction]);
@@ -60,27 +59,18 @@ const FindAlumni = () => {
 
   const groupSimilarAlumni = (data) => {
     const grouped = {};
-
     data.forEach(alumni => {
       const key = `${alumni.fio}_${alumni.specialty}_${alumni.graduation_year}`;
-
       if (!grouped[key]) {
-        grouped[key] = {
-          ...alumni,
-          count: 1,
-          performance_years: [alumni.performance_year],
-          ids: [alumni.id]
-        };
+        grouped[key] = { ...alumni, count: 1, performance_years: [alumni.performance_year], ids: [alumni.id] };
       } else {
         grouped[key].count += 1;
-        // Добавляем год только если его еще нет в массиве
         if (!grouped[key].performance_years.includes(alumni.performance_year)) {
           grouped[key].performance_years.push(alumni.performance_year);
         }
         grouped[key].ids.push(alumni.id);
       }
     });
-
     return Object.values(grouped);
   };
 
@@ -89,215 +79,162 @@ const FindAlumni = () => {
     setLoading(true);
     setError(null);
     setSearchPerformed(true);
-
     try {
       const response = await fetch('http://localhost:5000/api/alumni', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          fio: formData.fio.trim(),
-          direction: formData.direction,
-          specialty: formData.specialty,
-          graduation_year: formData.graduation_year,
-          performance_year: formData.performance_year
-        })
+        body: JSON.stringify({ ...formData, fio: formData.fio.trim() })
       });
-
       if (!response.ok) throw new Error('Ошибка сервера');
-
       const data = await response.json();
       const groupedData = groupSimilarAlumni(data);
-
       setAlumniData(groupedData);
-
-      if (groupedData.length === 0) {
-        setError('Ничего не найдено. Попробуйте изменить критерии поиска.');
-      }
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const getStatusLabel = (alumni) => {
-    const currentYear = new Date().getFullYear();
-    if (!alumni.graduation_year) return 'Гость';
-    if (alumni.graduation_year < currentYear) return 'Выпускник';
-    if (alumni.graduation_year === currentYear) return 'Выпускник этого года';
-    return 'Студент';
-  };
-
-  const getAssociationStatus = (alumni) => {
-    return alumni.is_association_member ? 'Член Ассоциации' : '';
-  };
-
-  const handleReset = () => {
-    setFormData({
-      fio: '',
-      direction: 'не выбрано',
-      specialty: 'не выбрано',
-      graduation_year: '',
-      performance_year: ''
-    });
-    setSpecialties([]);
-    setAlumniData([]);
-    setError(null);
-    setSearchPerformed(false);
-  };
-
-  const handleAlumniClick = (alumni) => {
-    // Передаем все данные выпускника при переходе
-    navigate('/alumni-details', { state: { alumni } });
+    } catch (err) { setError(err.message); }
+    finally { setLoading(false); }
   };
 
   return (
-    <div className="container mt-4" style={{ maxWidth: '1070px', marginBottom: '20px' }}>
-      <h2 style={{ color: '#003366' }}>Поиск выпускников</h2>
+    <div className="news-page bg-white">
+      <section className="news-hero py-5">
+        <Container>
+          <h1 className="display-4 fw-bold mb-3" style={{ color: '#006186' }}>Поиск выпускников</h1>
+          <div className="header-line mb-4" style={{ backgroundColor: mainColor }}></div>
+        </Container>
+      </section>
 
-      <form onSubmit={handleSubmit}>
-        <div className="row">
-          {/* ФИО */}
-          <div className="col-md-12 mb-3">
-            <label htmlFor="fio" className="form-label">Фамилия и Имя</label>
-            <input
-              type="text"
-              className="form-control"
-              id="fio"
-              name="fio"
-              value={formData.fio}
-              onChange={handleChange}
-              placeholder="Введите часть имени или фамилии"
-            />
-          </div>
-        </div>
+      <Container className="py-5">
+        {/* FORM CARD */}
+        <Card className="border-0 shadow-sm p-4 mb-5 rounded-4 bg-light-subtle">
+          <Form onSubmit={handleSubmit}>
+            <Row>
+              <Col md={12} className="mb-4">
+                <Form.Group>
+                  <Form.Label className="fw-bold text-dark">Фамилия и Имя</Form.Label>
+                  <Form.Control
+                    type="text" name="fio" value={formData.fio} onChange={handleChange}
+                    placeholder="Напр: Асанов Асан" className="py-2 border-0 shadow-sm"
+                  />
+                </Form.Group>
+              </Col>
 
-        <div className="row">
-          {/* Год вступления */}
-          <div className="col-md-3 mb-3">
-            <label htmlFor="performance_year" className="form-label">Год вступления</label>
-            <input
-              type="number"
-              className="form-control"
-              id="performance_year"
-              name="performance_year"
-              value={formData.performance_year}
-              onChange={handleChange}
-              placeholder="Например: 2016"
-            />
-          </div>
+              <Col md={3} className="mb-3">
+                <Form.Label className="fw-bold text-dark">Год вступления</Form.Label>
+                <Form.Control
+                  type="number" name="performance_year" value={formData.performance_year} onChange={handleChange}
+                  placeholder="2016" className="py-2 border-0 shadow-sm"
+                />
+              </Col>
 
-          {/* Год окончания */}
-          <div className="col-md-3 mb-3">
-            <label htmlFor="graduation_year" className="form-label">Год окончания</label>
-            <input
-              type="number"
-              className="form-control"
-              id="graduation_year"
-              name="graduation_year"
-              value={formData.graduation_year}
-              onChange={handleChange}
-              placeholder="Например: 2020"
-            />
-          </div>
-        </div>
+              <Col md={3} className="mb-3">
+                <Form.Label className="fw-bold text-dark">Год окончания</Form.Label>
+                <Form.Control
+                  type="number" name="graduation_year" value={formData.graduation_year} onChange={handleChange}
+                  placeholder="2020" className="py-2 border-0 shadow-sm"
+                />
+              </Col>
 
-        <div className="row">
-          {/* Направление */}
-          <div className="col-md-6 mb-3">
-            <label htmlFor="direction" className="form-label">Направление</label>
-            <select
-              className="form-select"
-              id="direction"
-              name="direction"
-              value={formData.direction}
-              onChange={handleChange}
-            >
-              <option value="не выбрано">Выберите направление</option>
-              {directions.map((dir, index) => (
-                <option key={index} value={dir}>{dir}</option>
-              ))}
-            </select>
-          </div>
+              <Col md={3} className="mb-3">
+                <Form.Label className="fw-bold text-dark">Направление</Form.Label>
+                <Form.Select
+                  name="direction" value={formData.direction} onChange={handleChange}
+                  className="py-2 border-0 shadow-sm"
+                >
+                  <option value="не выбрано">Выберите...</option>
+                  {directions.map((dir, i) => <option key={i} value={dir}>{dir}</option>)}
+                </Form.Select>
+              </Col>
 
-          {/* Специальность */}
-          <div className="col-md-6 mb-3">
-            <label htmlFor="specialty" className="form-label">Специальность</label>
-            <select
-              className="form-select"
-              id="specialty"
-              name="specialty"
-              value={formData.specialty}
-              onChange={handleChange}
-              disabled={formData.direction === 'не выбрано'}
-            >
-              <option value="не выбрано">Выберите специальность</option>
-              {specialties.map((spec, index) => (
-                <option key={index} value={spec}>{spec}</option>
-              ))}
-            </select>
-          </div>
-        </div>
+              <Col md={3} className="mb-3">
+                <Form.Label className="fw-bold text-dark">Специальность</Form.Label>
+                <Form.Select
+                  name="specialty" value={formData.specialty} onChange={handleChange}
+                  disabled={formData.direction === 'не выбрано'} className="py-2 border-0 shadow-sm"
+                >
+                  <option value="не выбрано">Выберите...</option>
+                  {specialties.map((spec, i) => <option key={i} value={spec}>{spec}</option>)}
+                </Form.Select>
+              </Col>
+            </Row>
 
-        <div className="mt-3 d-flex gap-2" style={{ marginBottom: '10px' }}>
-          <button type="submit" className="btn btn-primary" disabled={loading}>
-            {loading ? 'Поиск...' : 'Найти'}
-          </button>
-          <button type="button" className="btn btn-secondary" onClick={handleReset}>
-            Сбросить
-          </button>
-        </div>
-      </form>
+            <div className="d-flex gap-2 mt-4">
+              <Button type="submit" className="px-4 border-0 d-flex align-items-center" style={{ backgroundColor: mainColor }}>
+                <FaSearch className="me-2" /> {loading ? 'Поиск...' : 'Найти'}
+              </Button>
+              <Button variant="outline-secondary" onClick={() => setSearchPerformed(false)} className="px-4">
+                <FaUndo className="me-2" /> Сброс
+              </Button>
+            </div>
+          </Form>
+        </Card>
 
-      {/* Отображение результатов */}
-      {loading && <div className="mt-3">Загрузка...</div>}
-      {error && <div className="alert alert-danger mt-3">{error}</div>}
-
-      {searchPerformed && (
-        <div className="mt-4">
-          {alumniData.length === 0 ? (
-            <div className="alert alert-warning">Нет данных по заданным параметрам.</div>
-          ) : (
-            <>
-              <div className="alert alert-info">Найдено: {alumniData.length}</div>
-
-              <div className="list-group">
-                {alumniData.map((alumni) => (
-                  <div
-                    key={alumni.ids[0]}
-                    className="list-group-item list-group-item-action d-flex align-items-center gap-3 py-3"
-                    style={{ cursor: 'pointer' }}
-                    onClick={() => handleAlumniClick(alumni)}
-                  >
-                    <img
-                      src="https://www.kindpng.com/picc/m/195-1956937_college-student-icon-hd-png-download.png"
-                      alt={alumni.fio}
-                      className="rounded-circle"
-                      style={{ width: '80px', height: '80px', objectFit: 'cover' }}
-                    />
-                    <div className="flex-grow-1">
-                      <h5 className="mb-1">
-                        {alumni.fio}
-                        {alumni.count > 1 && (
-                          <span className="badge bg-secondary ms-2"></span>
-                        )}
-                      </h5>
-                      <p className="mb-0 text-muted">{alumni.specialty || 'Специальность не указана'}</p>
-                      <p className="mb-0">
-                        <small className="text-muted">
-                          {[...new Set(alumni.performance_years)].join(', ')} — {alumni.graduation_year || '—'}
-                        </small>
-                      </p>
-                    </div>
-                  </div>
-                ))}
+        {/* RESULTS */}
+        <AnimatePresence>
+          {searchPerformed && (
+            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
+              <div className="d-flex justify-content-between align-items-center mb-4">
+                <h4 className="fw-bold m-0 text-dark">Результаты поиска</h4>
+                <Badge style={{ backgroundColor: mainColor }} className="p-2 px-3 fs-6">
+                  Найдено: {alumniData.length}
+                </Badge>
               </div>
-            </>
+
+              {error && <Alert variant="danger" className="rounded-3 border-0 shadow-sm">{error}</Alert>}
+
+              <Row className="g-3"> {/* g-3 делает отступы меньше и аккуратнее */}
+                {alumniData.map((alumni) => (
+                  <Col lg={4} md={6} sm={12} key={alumni.ids[0]}>
+                    <motion.div
+                      whileHover={{ y: -5 }}
+                      className="alumni-compact-card shadow-sm h-100"
+                      onClick={() => navigate('/alumni-details', { state: { alumni } })}
+                    >
+                      <div className="card-top-accent" style={{ backgroundColor: mainColor }}></div>
+                      <div className="p-3 text-center">
+                        <div className="avatar-container mb-3">
+                          {alumni.photo ? (
+                            <img src={alumni.photo} alt={alumni.fio} className="avatar-img" />
+                          ) : (
+                            /* Заглушка в стиле VK (градиент + иконка) */
+                            <div className="avatar-placeholder-vk">
+                              <FaUserGraduate size={25} color="#fff" />
+                            </div>
+                          )}
+                          {alumni.is_association_member && (
+                            <div className="member-badge-mini" title="Член Ассоциации">
+                              
+                            </div>
+                          )}
+                        </div>
+
+                        <h6 className="fw-bold text-dark mb-1 text-truncate" title={alumni.fio}>
+                          {alumni.fio}
+                        </h6>
+
+                        <div className="text-muted small mb-3 text-truncate-2" style={{ height: '40px' }}>
+                          {alumni.specialty}
+                        </div>
+
+                        <div className="d-flex justify-content-between align-items-center pt-2 border-top">
+                          <span className="badge-year">
+                            {alumni.graduation_year || 'н.в.'}
+                          </span>
+                          <Button variant="link" className="p-0 text-decoration-none fw-bold btn-sm" style={{ color: mainColor }}>
+                            Профиль <FaArrowRight size={12} />
+                          </Button>
+                        </div>
+                      </div>
+                    </motion.div>
+                  </Col>
+                ))}
+              </Row>
+            </motion.div>
           )}
-        </div>
-      )}
+        </AnimatePresence>
+      </Container>
     </div>
   );
 };
+
+const FaArrowRight = () => <svg stroke="currentColor" fill="currentColor" strokeWidth="0" viewBox="0 0 448 512" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M190.5 66.9l22.2-22.2c9.4-9.4 24.6-9.4 33.9 0L441 239c9.4 9.4 9.4 24.6 0 33.9L246.6 467.3c-9.4 9.4-24.6 9.4-33.9 0l-22.2-22.2c-9.5-9.5-9.3-25 .4-34.3L311.4 296H24c-13.3 0-24-10.7-24-24v-32c0-13.3 10.7-24 24-24h287.4L190.9 101.2c-9.7-9.3-9.9-24.8-.4-34.3z"></path></svg>;
 
 export default FindAlumni;

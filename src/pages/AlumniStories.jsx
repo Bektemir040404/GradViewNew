@@ -10,7 +10,6 @@ const AlumniStories = () => {
       <Row className="mt-5">
         <Col>
           <h1>{t('hello')}</h1>
-          <p>В  мире</p>
         </Col>
       </Row>
     </Container>

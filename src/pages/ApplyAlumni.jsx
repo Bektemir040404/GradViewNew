@@ -10,7 +10,6 @@ const ApplyAlumni = () => {
       <Row className="mt-5">
         <Col>
           <h1>{t('hello')}</h1>
-          <p>Добавить себя</p>
         </Col>
       </Row>
     </Container>

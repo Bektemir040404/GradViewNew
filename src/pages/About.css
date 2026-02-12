@@ -1,0 +1,166 @@
+/* Основные переменные */
+.about-page {
+  overflow-x: hidden;
+}
+
+.letter-spacing-2 {
+  letter-spacing: 2px;
+}
+
+/* Hero Section */
+.about-hero {
+  background: linear-gradient(to bottom, #f8fbff, #ffffff);
+  border-bottom: 1px solid #f0f4f8;
+}
+
+/* Hover Cards */
+.hover-card-custom {
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  border: 1px solid rgba(0,0,0,0.05);
+  background: #fff;
+}
+
+.hover-card-custom:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 97, 134, 0.1) !important;
+}
+
+.icon-circle {
+  width: 50px;
+  height: 50px;
+  background: #fff;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  color: #006186;
+}
+
+/* Цвета карточек */
+.bg-light-blue { background-color: #f0f7ff !important; }
+.bg-light-yellow { background-color: #fffaf0 !important; }
+.bg-light-green { background-color: #f0fff4 !important; }
+.bg-light-red { background-color: #fff5f5 !important; }
+
+.color-primary { color: #006186; }
+.color-warning { color: #d97706; }
+.color-success { color: #166534; }
+.color-danger { color: #991b1b; }
+
+/* Overlay */
+.card-overlay {
+  background: rgba(0, 97, 134, 0.7);
+}
+
+.arrow-circle {
+  width: 60px;
+  height: 60px;
+  border: 2px solid rgba(255,255,255,0.5);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Custom List */
+.custom-list {
+  list-style: none;
+  padding: 0;
+}
+
+.custom-list li {
+  display: flex;
+  align-items: flex-start;
+  font-size: 0.95rem;
+  color: #475569;
+}
+
+.bullet {
+  min-width: 8px;
+  height: 8px;
+  background: #006186;
+  border-radius: 50%;
+  margin-top: 8px;
+  margin-right: 12px;
+  opacity: 0.5;
+}
+
+/* CTA Button */
+.btn-join-lg {
+  background: #006186 !important;
+  border: none !important;
+  padding: 16px 40px !important;
+  border-radius: 50px !important;
+  font-weight: 700 !important;
+  font-size: 1.1rem !important;
+  transition: all 0.3s ease !important;
+}
+
+.btn-join-lg:hover {
+  background: #004d6b !important;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0, 97, 134, 0.3) !important;
+}
+
+.about-cta {
+  background: #f8fafc;
+  border: 1px dashed #e2e8f0;
+}
+
+/* --- Адаптация для мобильных устройств --- */
+
+@media (max-width: 991px) {
+  .about-hero {
+    padding: 40px 0 !important;
+  }
+  
+  .display-4 {
+    font-size: 2rem; /* Уменьшаем заголовок на планшетах */
+  }
+}
+
+@media (max-width: 767px) {
+  .hover-card-custom {
+    min-height: auto !important; /* Убираем жесткую высоту на мобилках */
+    margin-bottom: 10px;
+  }
+
+  .display-4 {
+    font-size: 1.75rem; /* Еще меньше для телефонов */
+  }
+
+  .lead {
+    font-size: 1rem;
+  }
+
+  .icon-circle {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 15px;
+  }
+
+  .btn-join-lg {
+    width: 100%; /* Кнопка на всю ширину для удобства нажатия пальцем */
+    padding: 12px 20px !important;
+    font-size: 1rem !important;
+  }
+
+  .about-cta {
+    padding: 30px 15px !important;
+    margin: 0 10px;
+  }
+  
+  /* Делаем списки компактнее */
+  .custom-list li {
+    font-size: 0.85rem;
+    line-height: 1.4;
+  }
+}
+
+/* Фикс для очень маленьких экранов (iPhone SE и т.д.) */
+@media (max-width: 380px) {
+  .brand-text-new span {
+    font-size: 0.7rem;
+  }
+}

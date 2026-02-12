@@ -1,0 +1,60 @@
+/* Основной контейнер */
+.profile-container {
+    background-color: #f8f9fa;
+    min-height: 90vh;
+    padding: 20px 0;
+}
+
+/* Адаптация карточки */
+@media (max-width: 768px) {
+    .profile-container {
+        padding: 10px;
+    }
+
+    /* Делаем боковое меню горизонтальным на мобилках */
+    .nav-pills {
+        flex-direction: row !important;
+        overflow-x: auto;
+        white-space: nowrap;
+        display: flex;
+        flex-wrap: nowrap;
+        margin-bottom: 20px;
+        padding-bottom: 5px;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .nav-pills .nav-link {
+        margin-right: 10px;
+        margin-bottom: 0 !important;
+        padding: 10px 20px !important;
+        font-size: 14px;
+        flex: 0 0 auto; /* Не дает кнопкам сжиматься */
+    }
+
+    /* Убираем верхнюю границу у последней кнопки на мобилках */
+    .border-top {
+        border-top: none !important;
+        margin-top: 0 !important;
+    }
+
+    /* Центрируем аватар и текст в шапке профиля */
+    .avatar-circle {
+        width: 80px;
+        height: 80px;
+        margin: 0 auto 15px auto;
+    }
+
+    .profile-card {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+}
+
+/* Плавный скролл для мобильного меню */
+.nav-pills::-webkit-scrollbar {
+    height: 4px;
+}
+.nav-pills::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 10px;
+}

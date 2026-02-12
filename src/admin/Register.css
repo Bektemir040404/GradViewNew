@@ -1,0 +1,51 @@
+.register-page {
+    min-height: 100vh;
+}
+
+.bg-light-subtle {
+    background-color: #f8fbff !important;
+}
+
+/* Стили заголовка (как на главной) */
+.news-hero {
+    background: linear-gradient(to bottom, #f8fbff, #ffffff);
+}
+
+/* Стилизация блока капчи */
+.captcha-box {
+    background-color: #fff;
+    padding: 10px 25px;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 10px;
+    border-radius: 12px;
+    color: #006186;
+    user-select: none;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    font-family: 'Courier New', Courier, monospace;
+    border: 2px dashed #00618633;
+}
+
+/* Поля ввода */
+.form-control:focus {
+    box-shadow: 0 0 0 3px rgba(0, 97, 134, 0.15);
+    border-color: #006186;
+}
+
+/* Адаптация */
+@media (max-width: 768px) {
+    .display-4 {
+        font-size: 2rem !important;
+    }
+    .card-body {
+        padding: 1.5rem !important;
+    }
+    .captcha-box {
+        font-size: 22px;
+        letter-spacing: 6px;
+    }
+}
+
+.shadow-sm {
+    box-shadow: 0 .125rem .25rem rgba(0,0,0,.04)!important;
+}

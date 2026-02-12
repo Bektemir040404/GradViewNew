@@ -1,0 +1,58 @@
+/* Базовые стили */
+.community-page {
+    overflow-x: hidden;
+}
+
+/* Копия стиля Header с главной */
+.news-hero {
+    background: linear-gradient(to bottom, #f8fbff, #ffffff);
+    border-bottom: 1px solid #f0f4f8;
+}
+
+.header-line {
+    width: 80px;
+    height: 5px;
+    border-radius: 2px;
+}
+
+/* Списки */
+.alumni-custom-list li {
+    position: relative;
+    padding-left: 35px;
+    margin-bottom: 20px;
+    color: #4a5568;
+    line-height: 1.6;
+}
+
+.alumni-custom-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #006186;
+    font-weight: bold;
+    font-size: 1.3rem;
+    top: -2px;
+}
+
+/* Фон карточек */
+.bg-light-subtle {
+    background-color: #f8fbff !important;
+    border: 1px solid #eef2f7 !important;
+}
+
+/* Адаптация */
+@media (max-width: 991px) {
+    .display-4 {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 767px) {
+    .display-4 {
+        font-size: 2rem;
+    }
+    .py-5 {
+        padding-top: 2rem !important;
+        padding-bottom: 2rem !important;
+    }
+}

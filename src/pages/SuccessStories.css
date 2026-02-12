@@ -1,0 +1,43 @@
+.alumni-full-card {
+    border-radius: 15px !important;
+    border: 1px solid #f0f4f8 !important;
+    transition: all 0.3s ease;
+}
+
+.alumni-full-card:hover {
+    box-shadow: 0 10px 30px rgba(0, 97, 134, 0.1) !important;
+    transform: translateX(5px);
+}
+
+.img-holder {
+    width: 180px;
+    height: 180px;
+    flex-shrink: 0;
+}
+
+.img-holder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.border-start {
+    border-left: 3px solid #006186 !important;
+}
+
+/* Адаптация */
+@media (max-width: 768px) {
+    .img-holder {
+        width: 150px;
+        height: 150px;
+        margin-bottom: 10px;
+    }
+    
+    .alumni-full-card:hover {
+        transform: translateY(-5px);
+    }
+    
+    .text-center {
+        padding-top: 2rem !important;
+    }
+}

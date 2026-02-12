@@ -1,180 +1,217 @@
+/* Общие стили */
+.top-bar {
+  background: white;
+  border-bottom: 1px solid #e9ecef;
+}
+
 .brand-logo {
   display: flex;
   align-items: center;
   text-decoration: none;
-  color: inherit;
-  min-width: 200px;
-}
-
-.brand-img{
-  width: 35px;
+  min-width: 280px;
 }
 
 .brand-logo img {
+  width: 40px;
+  height: 40px;
   margin-right: 12px;
 }
 
 .brand-text {
   display: flex;
   flex-direction: column;
+  font-weight: 600;
+  color: #006186;
 }
 
 .brand-text span {
   font-size: 0.9rem;
+  line-height: 1.2;
+}
+
+/* Кнопка пожертвования */
+.donate-btn {
+  background: linear-gradient(45deg, #006186, #003b52) !important;
+  border: none !important;
+  border-radius: 25px !important;
+  padding: 6px 20px !important;
+  font-size: 12px !important;
   font-weight: 600;
-  color: #0f068d;
+  transition: all 0.3s ease !important;
+}
+
+.donate-btn:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 4px 12px rgba(0, 97, 134, 0.3) !important;
+}
+
+/* Панель навигации */
+.main-navbar {
+  background: linear-gradient(135deg, #feffff 0%);
+  padding: 0;
 }
 
 .main-navbar .nav-link {
-  font-weight: 400 !important;
+  color: #006186 !important;
+  font-weight: 500;
+  padding: 15px 12px !important;
+  transition: all 0.3s ease;
+  position: relative;
 }
 
+.main-navbar .nav-link:hover {
+  color: #004d6b !important;
+  transform: translateY(-2px);
+}
+
+.main-navbar .nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: #006186;
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.main-navbar .nav-link:hover::after {
+  width: 80%;
+}
+
+/* Поиск */
 .search-container {
   position: relative;
 }
 
-.search-input {
+.search-container .form-control {
   width: 200px;
-  border-radius: 20px;
-  padding-left: 15px;
+  border-radius: 25px;
+  border: 2px solid #e9ecef;
+  padding: 8px 20px;
+  transition: all 0.3s ease;
 }
 
-.search-button {
-  border-radius: 50%;
-  width: 40px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: #0f068d;
-  border: none;
+.search-container .form-control:focus {
+  width: 250px;
+  border-color: #006186;
+  box-shadow: none;
 }
 
-.search-button:hover {
-  background-color: #0a0468;
-}
-
-.search-dropdown {
-  position: absolute;
-  width: 100%;
-  top: 100%;
-  left: 0;
-  z-index: 1000;
-  display: block;
-  margin-top: 5px;
-  border-radius: 4px;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-}
-
-@media (max-width: 992px) {
-  .search-container {
-    margin: 10px 0;
-    width: 100%;
-  }
-  
-  .search-input {
-    width: 100%;
-  }
-}
-
-@keyframes scroll-left {
-  0% {
-    transform: translateX(0%);
-  }
-
-  100% {
-    transform: translateX(-100%);
-  }
-}
-
-.main-navbar {
-  background-color: #ffffffc5;
-}
-
-.main-navbar .navbar-nav .nav-link,
-.main-navbar .navbar-nav .dropdown-toggle {
-  color: #0f068d !important;
-  font-weight: 600;
-  margin-right: 10px;
-}
-
-.main-navbar .navbar-nav .nav-link:hover,
-.main-navbar .navbar-nav .dropdown-menu a:hover {
-  color: #2010ff !important;
-}
-
+/* Иконки */
 .icon-group {
   display: flex;
   align-items: center;
   gap: 15px;
+  color: #006186;
 }
 
-.nav-icon {
-  color: #0f068d;
-  cursor: pointer;
-  font-size: 18px;
-}
-
-
-.language-selector {
+.profile-icon-wrapper {
   display: flex;
   align-items: center;
-}
-
-.language-selector select {
-  background: transparent;
-  color: #0f068d;
-  border: none;
-  outline: none;
-  font-size: 14px;
-  margin-left: 5px;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(0, 97, 134, 0.1);
+  transition: all 0.3s ease;
   cursor: pointer;
 }
 
+.profile-icon-wrapper:hover {
+  background: #006186;
+  color: white;
+}
+
+/* Выпадающие меню */
+.user-menu-dropdown .dropdown-toggle::after,
+.language-selector .dropdown-toggle::after {
+  display: none !important;
+}
+
+.user-menu-dropdown .dropdown-menu {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  min-width: 200px;
+}
+
+.language-selector .lang-toggle {
+  background: transparent !important;
+  border: 1px solid rgba(0, 97, 134, 0.2) !important;
+  color: #006186 !important;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 20px;
+}
+
+.language-selector .lang-toggle:hover {
+  background: rgba(0, 97, 134, 0.05) !important;
+}
+
+.lang-menu {
+  border-radius: 12px !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1) !important;
+  min-width: 140px !important;
+}
+
+/* Бургер меню */
 .custom-toggle {
-  border-color: transparent;
+  border: none;
+  padding: 0;
 }
 
 .custom-toggle .navbar-toggler-icon {
-  background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3e%3cpath stroke='%230f068d' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+  background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3e%3cpath stroke='%23006186' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+  width: 30px;
+  height: 30px;
 }
 
-@media (max-width: 428px) {
+/* Адаптивность */
+@media (max-width: 992px) {
+  .search-container .form-control {
+    width: 100%;
+  }
+  
+  .search-container .form-control:focus {
+    width: 100%;
+  }
+  
   .icon-group {
-    width: 70%;
+    justify-content: flex-end;
+    width: 100%;
+  }
+  
+  .main-navbar .nav-link {
+    padding: 10px 15px !important;
+    text-align: left;
   }
 }
 
 @media (max-width: 768px) {
-  .icon-group {
-    margin-left: auto;
-  }
-
-  .navbar-brand {
-    flex-grow: 1;
-    display: flex;
-    justify-content: flex-start;
+  .brand-logo {
+    min-width: auto;
   }
   
-  .brand-logo img {
-    margin-right: 8px;
-  }
-
   .brand-text span {
-    font-size: 0.7rem;
-  }
-
-  .brand-img{
-    width: 25px;
-  }
-
-  .language-selector select {
-    font-size: 0.8rem;
-    margin-left: 5px;
-  }
-
-  .nav-icon {
     font-size: 0.8rem;
   }
+  
+  .icon-group {
+    gap: 10px;
+  }
+}
 
+@media (max-width: 576px) {
+  
+  .b-click {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .donate-btn {
+    font-size: 11px !important;
+    padding: 5px 15px !important;
+  }
 }

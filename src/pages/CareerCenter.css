@@ -1,0 +1,39 @@
+.career-page {
+    min-height: 100vh;
+}
+
+.news-hero {
+    background: linear-gradient(to bottom, #f8fbff, #ffffff);
+    border-bottom: 1px solid #f0f4f8;
+}
+
+.career-service-card {
+    transition: all 0.3s ease;
+    border: 1px solid transparent !important;
+}
+
+.career-service-card:hover {
+    transform: translateY(-10px);
+    border-color: #00618633 !important;
+    box-shadow: 0 10px 30px rgba(0, 97, 134, 0.08) !important;
+}
+
+/* Стили для линии в хедере */
+.header-line {
+    border-radius: 2px;
+}
+
+/* Адаптация */
+@media (max-width: 768px) {
+    .display-4 {
+        font-size: 1.8rem !important;
+    }
+
+    .p-5 {
+        padding: 2rem !important;
+    }
+}
+
+.shadow-sm {
+    box-shadow: 0 .125rem .25rem rgba(0, 0, 0, .04) !important;
+}

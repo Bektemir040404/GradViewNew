@@ -16,23 +16,18 @@ const Footer = () => {
   return (
     <footer className="footer">
       <Container>
-        <Row className='footer-bottom2'>
+        <Row className="footer-top">
           <Col md={4} className="footer-col">
-            <h5 className="footer-title">ОШТУ Сообщество</h5>
+            <h6 className="footer-title">ОШТУ Сообщество</h6>
             <p className="footer-about">
-              Объединяем выпускников ОШТУ с 1990 года. Сохраняем традиции, строим будущее.
+              Объединяем выпускников ОШТУ. Сохраняем традиции, строим будущее.
             </p>
-            <div className="social-links">
-              <a href="#"><FaFacebook /></a>
-              <a href="#"><FaInstagram /></a>
-              <a href="#"><FaLinkedin /></a>
-              <a href="#"><FaTwitter /></a>
-              <a href="#"><FaYoutube /></a>
-            </div>
+            {/* 
+             */}
           </Col>
 
-          <Col md={2} className="footer-col">
-            <h5 className="footer-title">Навигация</h5>
+          <Col md={2} sm={6} className="footer-col">
+            <h6 className="footer-title">Навигация</h6>
             <ul className="footer-links">
               <li><Link to="/">Главная</Link></li>
               <li><Link to="/about">О нас</Link></li>
@@ -40,8 +35,8 @@ const Footer = () => {
             </ul>
           </Col>
 
-          <Col md={2} className="footer-col">
-            <h5 className="footer-title">Сообщество</h5>
+          <Col md={2} sm={6} className="footer-col">
+            <h6 className="footer-title">Сообщество</h6>
             <ul className="footer-links">
               <li><Link to="/alumni">Выпускникам</Link></li>
               <li><Link to="/partners">Партнеры</Link></li>
@@ -49,25 +44,19 @@ const Footer = () => {
             </ul>
           </Col>
 
-          <Col md={4} className="footer-col" >
-            <h5 className="footer-title">Контакты</h5>
+          <Col md={4} className="footer-col">
+            <h6 className="footer-title">Контакты</h6>
             <ul className="footer-contacts">
-              <li>
-                <FaMapMarkerAlt /> Кыргызстан, г. Ош, ул. Исанова 81
-              </li>
-              <li>
-                <FaEnvelope /> oshtu.adyshev@mail.ru
-              </li>
-              <li>
-                <FaPhone />(+996 3222) 4 3883
-              </li>
+              <li><FaMapMarkerAlt /> Кыргызстан, г. Ош, ул. Исанова 81</li>
+              <li><FaEnvelope /> oshtu.adyshev@mail.ru</li>
+              <li><FaPhone /> (+996 3222) 4 3883</li>
             </ul>
           </Col>
         </Row>
 
         <Row className="footer-bottom">
-          <Col md={6} className="copyright">
-            © {new Date().getFullYear()} ОШТУ Сообщество выпускников. Все права защищены.
+          <Col className="text-center copyright">
+            © {new Date().getFullYear()} ОШТУ Сообщество выпускников.
           </Col>
         </Row>
       </Container>

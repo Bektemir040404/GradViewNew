@@ -1,163 +1,89 @@
 import React from 'react';
-import { Container, Row, Col, Button, ListGroup } from 'react-bootstrap';
+import { Container, Row, Col, Button, Card } from 'react-bootstrap';
 import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom'
-import { FaFacebook, FaInstagram, FaRegStar, FaHandshake, FaUserFriends, FaLinkedin, FaTwitter } from 'react-icons/fa'; // Иконки для социальных сетей и других разделов
+import { Link } from 'react-router-dom';
+import { FaRegStar, FaHandshake, FaUserFriends, FaBullhorn, FaGraduationCap } from 'react-icons/fa';
+import './Community.css';
 
 const Community = () => {
+  const mainColor = '#006186';
+  const mainBg = { backgroundColor: '#006186' };
 
   return (
-    <Container className="py-5">
-      <Row className="mb-4">
-        <Col>
-          <motion.h1
-            className="display-4 text-center fw-bold text-primary"
-            initial={{ opacity: 0, y: -50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1 }}
-          >
-            Как остаться на связи с ОшТУ?
-          </motion.h1>
-          <p
-            className="lead text-center text-muted mt-4"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1.5 }}
-            style={{ fontFamily: 'Orbitron, sans-serif', fontSize: '1.2rem' }}
-          >
-            Вот несколько способов поддерживать связь с ОшТУ и одногруппниками!
-          </p>
-        </Col>
-      </Row>
+    <div className="community-page bg-white">
+      {/* HEADER SECTION — В точности как на главной */}
+      <section className="news-hero py-5">
+        <Container>
+            <h1 className="display-4 fw-bold mb-3" style={{ color: '#006186' }}>
+              Как остаться на связи
+            </h1>
+            <div className="header-line mb-4" style={mainBg}></div>
+            <p className="lead text-muted mb-0" style={{ maxWidth: '800px' }}>
+              Ваше обучение не заканчивается получением диплома. Став частью нашей Ассоциации, 
+              вы получаете доступ к огромной сети контактов и профессиональной поддержке.
+            </p>
+        </Container>
+      </section>
 
-      {/* Социальные сети */}
-      <Row className="mb-5">
-        <Col>
-          <h2
-            className="fw-semibold text-info"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1 }}
-            style={{ fontFamily: 'Space Mono, monospace' }}
-          >
-            <FaFacebook className="me-2" /> Социальные сети
-          </h2>
-          <p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1.5 }}
-            style={{ fontFamily: 'Orbitron, sans-serif' }}
-          >
-            Присоединяйтесь к нашей глобальной сети выпускников через эти платформы:
-          </p>
-          <ListGroup>
-            <ListGroup.Item as="a" href="https://www.facebook.com/oshtechuniversity" target="_blank" className="fw-semibold text-info">
-              <FaFacebook className="me-2" /> Facebook: ОшТУ
-            </ListGroup.Item>
-            <ListGroup.Item as="a" href="https://www.instagram.com/oshtu" target="_blank" className="fw-semibold text-info">
-              <FaInstagram className="me-2" /> Instagram: @oshtu
-            </ListGroup.Item>
-            <ListGroup.Item as="a" href="https://www.linkedin.com/school/osh-tech-university" target="_blank" className="fw-semibold text-info">
-              <FaLinkedin className="me-2" /> LinkedIn: ОшТУ
-            </ListGroup.Item>
-            <ListGroup.Item as="a" href="https://twitter.com/osh_tech_uni" target="_blank" className="fw-semibold text-info">
-              <FaTwitter className="me-2" /> Twitter: @oshtu
-            </ListGroup.Item>
-          </ListGroup>
-        </Col>
-      </Row>
+      <Container className="py-5">
+        {/* Блок 1: Участие в мероприятиях */}
+        <Row className="mb-5 align-items-center">
+          <Col lg={7} className="mb-4 mb-lg-0">
+            <h2 className="fw-bold mb-4 d-flex align-items-center" style={{ color: mainColor }}>
+              <FaRegStar className="me-3" /> Участие в мероприятиях
+            </h2>
+            <p className="text-secondary fs-5">
+              Мы регулярно проводим встречи, которые помогают выпускникам разных лет находить общие интересы.
+            </p>
+            <ul className="list-unstyled alumni-custom-list mt-4">
+              <li><strong>Организация встреч:</strong> Помогите нам собрать вашу учебную группу на ежегодный День выпускника.</li>
+              <li><strong>Региональные клубы:</strong> Создайте официальное представительство ОшТУ в вашем городе.</li>
+              <li><strong>Фандрайзинг:</strong> Поддержите талантливых студентов через участие в благотворительных грантах.</li>
+            </ul>
+          </Col>
+          <Col lg={5}>
+            <Card className="border-0 shadow-sm p-4 bg-light-subtle rounded-4">
+               <FaBullhorn size={40} className="mb-3 opacity-50" style={{ color: mainColor }} />
+               <h5 className="fw-bold">Ближайшие события</h5>
+               <p className="small text-muted">Следите за анонсами конференций и мастер-классов в нашем форуме.</p>
+            </Card>
+          </Col>
+        </Row>
 
-      {/* Карта UIDC */}
-      <Row className="mb-5">
-        <Col md={6}>
-          <h2
-            className="fw-semibold text-success"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1 }}
-            style={{ fontFamily: 'Space Mono, monospace' }}
-          >
-            <FaRegStar className="me-2" /> Примите участие в мероприятиях
-          </h2>
-          <p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1.5 }}
-            style={{ fontFamily: 'Orbitron, sans-serif' }}
-          >
-            Организуйте или примите участие в мероприятиях для выпускников:
-          </p>
-          <ul>
-            <li>Помогите организовать мероприятия с местной группой выпускников.</li>
-            <li>Создайте собственную группу выпускников в вашем регионе.</li>
-            <li>Участвуйте в инициативах по сбору средств для университета.</li>
-          </ul>
-        </Col>
-      </Row>
+        <hr className="my-5 opacity-10" />
 
-      {/* Менторство и трудоустройство */}
-      <Row className="mb-5">
-        <Col>
-          <h2
-            className="fw-semibold text-danger"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1 }}
-            style={{ fontFamily: 'Space Mono, monospace' }}
-          >
-            <FaHandshake className="me-2" /> Программа наставничества
-          </h2>
-          <p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1.5 }}
-            style={{ fontFamily: 'Orbitron, sans-serif' }}
-          >
-            Станьте наставником и помогите студентам ОшТУ добиться успеха в своей профессии.
-          </p>
-          <Button
-            variant="outline-danger"
-            size="lg"
-            className="fw-semibold rounded-pill"
-            as={Link} 
-            to="/donate"
-          >
-            Стать наставником
-          </Button>
-        </Col>
-      </Row>
+        {/* Блок 2: Менторство */}
+        <Row className="mb-5 flex-lg-row-reverse align-items-center">
+          <Col lg={7} className="mb-4 mb-lg-0 ps-lg-5">
+            <h2 className="fw-bold mb-4 d-flex align-items-center" style={{ color: mainColor }}>
+              <FaHandshake className="me-3" /> Программа наставничества
+            </h2>
+            <p className="text-secondary fs-5">
+              Ваш профессиональный путь — это ценный урок для нынешних студентов.
+            </p>
+            <p className="text-muted">
+              Программа менторства позволяет выпускникам делиться опытом, помогать студентам с выбором специализации и 
+              давать советы по трудоустройству. Это отличный способ найти молодых талантов для своего бизнеса.
+            </p>
+            <Button
+              className="fw-bold rounded-pill px-5 py-3 mt-3 border-0 shadow-sm text-uppercase"
+              style={{ ...mainBg, letterSpacing: '1px', fontSize: '0.9rem' }}
+              as={Link} 
+              to="/donate"
+            >
+              Стать наставником
+            </Button>
+          </Col>
+          <Col lg={5}>
+             <div className="p-5 rounded-4 text-white shadow-lg d-flex flex-column align-items-center text-center" style={{ background: `linear-gradient(135deg, ${mainColor}, #004a66)` }}>
+                <FaGraduationCap size={60} className="mb-3" />
+                <h4 className="fw-bold">Помощь студентам</h4>
+             </div>
+          </Col>
+        </Row>
 
-      {/* Встречи с преподавателями и сотрудниками */}
-      <Row>
-        <Col>
-          <h2
-            className="fw-semibold text-primary"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1 }}
-            style={{ fontFamily: 'Space Mono, monospace' }}
-          >
-            <FaUserFriends className="me-2" /> Встречи с преподавателями и сотрудниками
-          </h2>
-          <p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1.5 }}
-            style={{ fontFamily: 'Orbitron, sans-serif' }}
-          >
-            Встречайтесь с преподавателями ОшТУ в вашем регионе и помогайте распространять информацию о университетских событиях.
-          </p>
-          <Button
-            variant="outline-primary"
-            size="lg"
-            className="fw-semibold rounded-pill"
-            href="/forum"
-          >
-            Узнать о событиях
-          </Button>
-        </Col>
-      </Row>
-    </Container>
+      </Container>
+    </div>
   );
 };
 

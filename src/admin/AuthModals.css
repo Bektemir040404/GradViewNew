@@ -1,0 +1,28 @@
+.auth-modal-content {
+    border-radius: 20px !important;
+    border: none !important;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+}
+
+.auth-modal-content .form-control {
+    border: 1px solid #eee;
+}
+
+.auth-modal-content .form-control:focus {
+    border-color: #006186;
+    background-color: #fff !important;
+}
+
+.auth-modal-content .input-group-text {
+    border: 1px solid #eee;
+}
+
+/* Адаптация для мобильных устройств */
+@media (max-width: 576px) {
+    .auth-modal-content {
+        margin: 10px;
+    }
+    .auth-modal-content .modal-title {
+        font-size: 1.5rem !important;
+    }
+}

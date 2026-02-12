@@ -1,0 +1,46 @@
+/* Общий фон страницы */
+.contact-page {
+    min-height: 100vh;
+}
+
+/* Копия стиля Hero секции */
+.news-hero {
+    background: linear-gradient(to bottom, #f8fbff, #ffffff);
+    border-bottom: 1px solid #f0f4f8;
+}
+
+.header-line {
+    width: 80px;
+    height: 5px;
+    border-radius: 2px;
+}
+
+/* Контейнер формы */
+.bg-light-subtle {
+    background-color: #fcfdfe !important;
+}
+
+/* Стили полей ввода */
+.form-control:focus {
+    box-shadow: 0 0 0 3px rgba(0, 97, 134, 0.15);
+    border-color: #006186;
+}
+
+/* Адаптация */
+@media (max-width: 991px) {
+    .display-4 {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 767px) {
+    .display-4 {
+        font-size: 2rem;
+    }
+    .form-container {
+        padding: 1.5rem !important;
+    }
+    .contact-info-list {
+        font-size: 0.95rem;
+    }
+}

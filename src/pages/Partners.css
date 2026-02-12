@@ -1,0 +1,57 @@
+.partners-page {
+    overflow-x: hidden;
+}
+
+.news-hero {
+    background: linear-gradient(to bottom, #f8fbff, #ffffff);
+}
+
+.bg-light-subtle {
+    background-color: #fcfdfe !important;
+}
+
+.partner-card {
+    border: 1px solid #f0f4f8 !important;
+    transition: all 0.3s ease;
+}
+
+.partner-card:hover {
+    border-color: #00618633 !important;
+    box-shadow: 0 10px 30px rgba(0, 97, 134, 0.08) !important;
+}
+
+.partner-icon-placeholder {
+    width: 45px;
+    height: 45px;
+    background-color: #f0f7fa;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* Адаптация */
+@media (max-width: 991px) {
+    .display-4 {
+        font-size: 2.3rem;
+    }
+}
+
+@media (max-width: 767px) {
+    .display-4 {
+        font-size: 1.8rem;
+    }
+    .partner-card {
+        padding: 1.2rem !important;
+    }
+    .py-5 {
+        padding-top: 2.5rem !important;
+        padding-bottom: 2.5rem !important;
+    }
+}
+
+/* Плавное появление линии */
+.header-line {
+    transition: width 0.8s ease;
+}

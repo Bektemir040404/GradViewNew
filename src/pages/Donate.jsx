@@ -1,175 +1,148 @@
-import React from 'react';
-import { Container, Row, Col, Card, Form, Button, Image } from 'react-bootstrap';
-import {
-  FaHandsHelping,
-  FaDonate,
-  FaUserFriends,
-  FaEnvelope,
-  FaMoneyBillWave,
-  FaUniversity,
-  FaPhone,
-  FaQrcode,
-} from 'react-icons/fa';
+import React, { useState } from 'react';
+import { Container, Row, Col, Card, Form, Button, Image, Alert } from 'react-bootstrap';
 import { motion } from 'framer-motion';
+import { FaHandsHelping, FaDonate, FaUserFriends, FaUniversity, FaQrcode, FaInfoCircle } from 'react-icons/fa';
+import './Donate.css';
 
 const Donate = () => {
+  const mainColor = '#006186';
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setSubmitted(true);
+    // Здесь логика отправки данных
+  };
+
   return (
-    <Container className="py-5">
-      <Row className="mb-5 text-center">
-        <Col>
-          <motion.h2
-            className="fw-bold text-primary"
-            initial={{ opacity: 0, y: -50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1 }}
-          >
-            Поддержать Ассоциацию Выпускников ОшТУ
-          </motion.h2>
-          <p className="lead text-muted">
-            Присоединяйтесь к инициативе выпускников и помогите развитию будущих поколений!
-          </p>
-        </Col>
-      </Row>
+    <div className="donate-page bg-white">
+      <Container className="py-5">
+        {/* КАРТОЧКИ ИНФОРМАЦИИ */}
+        <Row className="g-4 mb-5">
+          <Col md={6}>
+            <Card className="h-100 border-0 shadow-sm rounded-4 p-4">
+              <h5 className="fw-bold mb-3 d-flex align-items-center" style={{ color: mainColor }}>
+                <FaDonate className="me-2" /> Финансовая помощь
+              </h5>
+              <p className="text-muted small">Поддержите университет прямым переводом. Все средства направляются на уставную деятельность и стипендии.</p>
+            </Card>
+          </Col>
+          <Col md={6}>
+            <Card className="h-100 border-0 shadow-sm rounded-4 p-4">
+              <h5 className="fw-bold mb-3 d-flex align-items-center" style={{ color: mainColor }}>
+                <FaUserFriends className="me-2" /> Интеллектуальный вклад
+              </h5>
+              <p className="text-muted small">Вы можете передать оборудование, провести мастер-класс или стать ментором для наших студентов.</p>
+            </Card>
+          </Col>
+        </Row>
 
-      <Row className="mb-4">
-        <Col md={12}>
-          <Card className="p-4 shadow-sm">
-            <h4><FaHandsHelping className="me-2" />О фонде</h4>
-            <p>
-              Это новая инициатива выпускников ОшТУ. Цель — объединить усилия для помощи будущим поколениям студентов через стипендии, мероприятия и развитие университета.
-            </p>
-          </Card>
-        </Col>
-      </Row>
+        <Row className="justify-content-center mb-5">
+          <Col lg={6} md={8}>
+            <div className="credit-card-container">
+              <motion.div
+                initial={{ rotateY: -10, opacity: 0 }}
+                animate={{ rotateY: 0, opacity: 1 }}
+                transition={{ duration: 0.8 }}
+                className="bank-card shadow-lg"
+              >
+                <div className="card-glass-overlay"></div>
 
-      <Row className="mb-4">
-        <Col md={6}>
-          <Card className="p-4 shadow-sm bg-light">
-            <h5 className="text-success"><FaDonate className="me-2" />Финансовая поддержка</h5>
-            <ul>
-              <li>Перевод на официальный счёт университета</li>
-              <li>Оплата через QR-код</li>
-              <li>Оставьте заявку — мы свяжемся с вами</li>
-            </ul>
-          </Card>
-        </Col>
-        <Col md={6}>
-          <Card className="p-4 shadow-sm bg-light">
-            <h5 className="text-info"><FaUserFriends className="me-2" />Нефинансовая помощь</h5>
-            <ul>
-              <li>Проведение лекций, мастер-классов</li>
-              <li>Участие в Совете выпускников</li>
-              <li>Организация сообществ выпускников по регионам</li>
-            </ul>
-          </Card>
-        </Col>
-      </Row>
+                {/* Верхняя часть карты */}
+                <div className="card-top d-flex justify-content-between align-items-start">
+                  <div className="bank-info">
+                    <div className="card-type-label">University Support Card</div>
+                  </div>
+                  <img src="/logo_oshtu.png" alt="OSHTU" className="card-uni-logo" />
+                </div>
 
-      <Row className="mb-4">
-        <Col md={6}>
-          <Card className="p-4 shadow-sm border-success">
-            <h5 className="text-primary mb-3"><FaUniversity className="me-2" />Реквизиты для перевода</h5>
-            <p><strong>Получатель:</strong> Ошский Технологический Университет</p>
-            <p><strong>Банк:</strong> Keremet Bank</p>
-            <p><strong>Счёт в KGS:</strong> 123456789098765</p>
-            <p><strong>Назначение:</strong> "Пожертвование от выпускника"</p>
-          </Card>
-        </Col>
-        <Col md={6}>
-          <Card className="p-4 shadow-sm border-success text-center">
-            <h5><FaQrcode className="me-2" />QR-код для перевода</h5>
-            <Image
-              src="https://habrastorage.org/storage1/82ec194d/82c86917/c2d44992/6a420214.png"
-              alt="QR для оплаты"
-              fluid
-              style={{ maxWidth: '168px', margin: 'auto' }}
-            />
-          </Card>
-        </Col>
-      </Row>
+                {/* Чип */}
+                <div className="card-chip">
+                  <div className="chip-line"></div>
+                  <div className="chip-line"></div>
+                  <div className="chip-line"></div>
+                </div>
 
-      <Row className="mb-4">
-        <Col md={12}>
-          <Card className="p-4 shadow-sm border-primary">
-            <h5 className="text-primary mb-3">
-              <FaMoneyBillWave className="me-2" />Вы можете поддержать Ассоциацию
-            </h5>
-            <p>
-              Вы можете поддержать Ассоциацию выпускников — любая помощь пойдет на развитие проектов, поддержку студентов и укрепление сообщества.
-            </p>
-            <Form>
-              <Row className="mb-3">
-                <Col md={6}>
-                  <Form.Group controlId="fullname">
-                    <Form.Label>Имя и фамилия *</Form.Label>
-                    <Form.Control type="text" placeholder="Ваше имя и фамилия" required />
-                  </Form.Group>
-                  <Form.Check
-                    type="checkbox"
-                    id="anonymousName"
-                    label="Анонимная поддержка"
-                    className="mt-2"
-                  />
-                  <Form.Check
-                    type="checkbox"
-                    id="anonymousAmount"
-                    label="Анонимная сумма"
-                  />
-                </Col>
-                <Col md={6}>
-                  <Form.Group controlId="email">
-                    <Form.Label>Email *</Form.Label>
-                    <Form.Control type="email" placeholder="example@mail.com" required />
-                  </Form.Group>
-                  <Form.Group controlId="phone" className="mt-3">
-                    <Form.Label>Телефон *</Form.Label>
-                    <Form.Control type="text" placeholder="+996..." required />
-                  </Form.Group>
-                </Col>
-              </Row>
-              <Row className="mb-3">
-                <Col md={6}>
-                  <Form.Group controlId="purpose">
-                    <Form.Label>Назначение взноса *</Form.Label>
-                    <Form.Control type="text" placeholder="Стипендия, мероприятия, оборудование..." required />
-                  </Form.Group>
-                </Col>
-                <Col md={6}>
-                  <Form.Group controlId="amount">
-                    <Form.Label>Сумма взноса *</Form.Label>
-                    <Form.Select defaultValue="">
-                      <option value="">Выберите сумму</option>
-                      <option value="10000">10000 с</option>
-                      <option value="5000">5000 с</option>
-                      <option value="1500">1500 с</option>
-                      <option value="800">800 с</option>
-                      <option value="500">500 с</option>
-                      <option value="300">300 с</option>
-                      <option value="150">150 с</option>
-                      <option value="other">Другая сумма</option>
-                    </Form.Select>
-                  </Form.Group>
-                </Col>
-              </Row>
-              <Button variant="success" type="submit">
-                Отправить
-              </Button>
-              <p className="mt-3 text-muted">
-                Если у вас возникли проблемы с осуществлением перевода, напишите нам на <a href="mailto:oshtu.adyshev@mail.ru">oshtu.adyshev@mail.ru</a>
-              </p>
-            </Form>
-          </Card>
-        </Col>
-      </Row>
+                {/* Номер счета */}
+                <div className="card-number-box">
+                  <div className="card-label">CARD NUMBER</div>
+                  <div className="card-number">1111 1111 1111 111</div>
+                </div>
 
-      <Row className="mt-5 text-center">
-        <Col>
-          <p className="text-muted">
-            Вопросы? Свяжитесь с нами: <FaEnvelope className="ms-2" /> oshtu.adyshev@mail.ru | <FaPhone className="ms-2" /> (+996 3222) 4 3883
-          </p>
-        </Col>
-      </Row>
-    </Container>
+                {/* Нижняя часть карты */}
+                <div className="card-bottom d-flex justify-content-between align-items-end">
+                  <div className="card-holder">
+                    <div className="holder-name text-uppercase">Osh Technological University</div>
+                  </div>
+                  <div className="card-currency">KGS</div>
+                </div>
+              </motion.div>
+
+              <div className="text-center mt-4">
+                <p className="text-muted small">
+                  <FaInfoCircle className="me-1" />
+                  Используйте эти реквизиты для перевода через мобильный банкинг любого банка
+                </p>
+              </div>
+            </div>
+          </Col>
+        </Row>
+
+        {/* ФОРМА */}
+        <Card className="border-0 shadow-sm rounded-4 overflow-hidden">
+          <div className="p-4 text-white fw-bold" style={{ backgroundColor: mainColor }}>
+            УВЕДОМИТЬ О ПОДДЕРЖКЕ
+          </div>
+          <Card.Body className="p-4 p-lg-5 bg-light-subtle">
+            {submitted ? (
+              <Alert variant="success" className="text-center py-4 border-0 shadow-sm">
+                <h4 className="fw-bold">Спасибо за поддержку!</h4>
+                <p className="mb-0">Ваше сообщение отправлено в отдел по связям с выпускниками.</p>
+              </Alert>
+            ) : (
+              <Form onSubmit={handleSubmit}>
+                <Row className="g-3">
+                  <Col md={6}>
+                    <Form.Group className="mb-3">
+                      <Form.Label className="small fw-bold">ФИО *</Form.Label>
+                      <Form.Control type="text" required className="border-0 shadow-sm py-2" />
+                    </Form.Group>
+                    <Form.Group className="mb-3">
+                      <Form.Label className="small fw-bold">Email *</Form.Label>
+                      <Form.Control type="email" required className="border-0 shadow-sm py-2" />
+                    </Form.Group>
+                  </Col>
+                  <Col md={6}>
+                    <Form.Group className="mb-3">
+                      <Form.Label className="small fw-bold">Телефон *</Form.Label>
+                      <Form.Control type="text" required className="border-0 shadow-sm py-2" />
+                    </Form.Group>
+                    <Form.Group className="mb-3">
+                      <Form.Label className="small fw-bold">Сумма (KGS)</Form.Label>
+                      <Form.Select className="border-0 shadow-sm py-2">
+                        <option>1000</option>
+                        <option>5000</option>
+                        <option>Другая сумма</option>
+                      </Form.Select>
+                    </Form.Group>
+                  </Col>
+                  <Col xs={12}>
+                    <Form.Check type="checkbox" label="Анонимное пожертвование" className="small text-muted mb-4" />
+                    <Button
+                      type="submit"
+                      className="w-100 py-3 border-0 fw-bold"
+                      style={{ backgroundColor: mainColor }}
+                    >
+                      ОТПРАВИТЬ ДАННЫЕ
+                    </Button>
+                  </Col>
+                </Row>
+              </Form>
+            )}
+          </Card.Body>
+        </Card>
+      </Container>
+    </div>
   );
 };
 
